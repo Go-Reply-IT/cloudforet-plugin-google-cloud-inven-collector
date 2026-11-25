@@ -153,6 +153,7 @@ lb_legacy_health_checks = TableDynamicLayout.set_fields('Legacy Health Check', r
 load_balancing_meta = CloudServiceMeta.set_layouts([lb_forwarding_rule,
                                                     lb_target_proxy,
                                                     lb_urlmap,
+                                                    lb_certificate,
                                                     lb_backend_service,
                                                     lb_backend_buckets,
                                                     lb_target_pools,

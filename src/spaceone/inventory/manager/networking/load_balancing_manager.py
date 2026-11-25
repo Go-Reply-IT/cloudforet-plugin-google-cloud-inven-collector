@@ -253,15 +253,21 @@ class LoadBalancingManager(GoogleCloudManager):
         return proxy_type
 
     @staticmethod
-    def _get_certificates(lb_target_proxy, ssl_certificates) -> list:
-        """
-        Get related certificated to target proxy(LoadBalancer)
-        """
-        matched_certificates = []
-        for cert in ssl_certificates:
-            if cert.get('selfLink', '') in lb_target_proxy.get('sslCertificates', []):
-                matched_certificates.append(cert)
-        return matched_certificates
+    def _get_certificates(lb_target_proxy, ssl_certificates):
+
+        proxy = (
+            lb_target_proxy.get('https_proxy')
+            or lb_target_proxy.get('ssl_proxy')
+            or {}
+        )
+
+        certificate_links = proxy.get('sslCertificates', [])
+
+        return [
+            cert
+            for cert in ssl_certificates
+            if cert.get('selfLink') in certificate_links
+        ]
 
     @staticmethod
     def _get_urlmap(load_balancer, url_maps):
