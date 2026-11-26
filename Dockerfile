@@ -1,24 +1,14 @@
-FROM cloudforet/python-core:1
+FROM spaceone/plugin-google-cloud-inven-collector:1.4.14
 
-ENV PYTHONUNBUFFERED 1
-ENV SPACEONE_PORT 50051
-ENV SERVER_TYPE grpc
-ENV PKG_DIR /tmp/pkg
-ENV SRC_DIR /tmp/src
+USER root
 
-RUN apt update && apt upgrade -y
+COPY src /tmp/custom-src
 
-COPY pkg/*.txt ${PKG_DIR}/
-RUN pip install --upgrade pip && \
-    pip install --upgrade -r ${PKG_DIR}/pip_requirements.txt
-
-COPY src ${SRC_DIR}
-ARG CACHEBUST=1
-WORKDIR ${SRC_DIR}
-RUN python3 setup.py install && \
-    rm -rf /tmp/*
-
-EXPOSE ${SPACEONE_PORT}
-
-ENTRYPOINT ["spaceone"]
-CMD ["grpc", "spaceone.inventory"]
+RUN cd /tmp/custom-src && \
+    python3 -m pip install \
+        --no-deps \
+        --no-build-isolation \
+        --no-cache-dir \
+        --force-reinstall \
+        . && \
+    rm -rf /tmp/custom-src
