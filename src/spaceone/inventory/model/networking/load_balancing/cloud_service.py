@@ -63,7 +63,7 @@ lb_certificate = TableDynamicLayout.set_fields('Certificate', root_path='data.ce
     }),
     TextDyField.data_source('Description', 'description'),
     TextDyField.data_source('Certificate', 'certificate'),
-    ListDyField.data_source('Subnect Alternative Name', 'subject_alternative_names'),
+    ListDyField.data_source('Subnet Alternative Name', 'subject_alternative_names'),
     TextDyField.data_source('Expire Time', 'expire_time'),
     TextDyField.data_source('Region', 'region'),
     DateTimeDyField.data_source('Created At', 'creation_timestamp')
