@@ -181,7 +181,7 @@ class SubscriptionManager(GoogleCloudManager):
             except Exception as e:
                 _LOGGER.error(f"[collect_cloud_service] => {e}", exc_info=True)
                 error_response = self.generate_resource_error_response(
-                    e, "PubSub", "Subscription", subscription_id
+                    e, "Pub/Sub", "Subscription", subscription_id
                 )
                 error_responses.append(error_response)
 

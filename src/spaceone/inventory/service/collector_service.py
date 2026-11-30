@@ -195,7 +195,10 @@ class CollectorService(BaseService):
         return error_resource_response
 
     def collect_metrics(self, service: str) -> dict:
-        for dirname in os.listdir(os.path.join(_METRIC_DIR, service)):
+        service_dir = os.path.join(_METRIC_DIR, service)
+        if not os.path.isdir(service_dir):
+            return
+        for dirname in os.listdir(service_dir):
             full_path = os.path.join(_METRIC_DIR, service, dirname)
             if not os.path.isdir(full_path):
                 continue

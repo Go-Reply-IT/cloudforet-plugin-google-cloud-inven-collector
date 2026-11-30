@@ -39,3 +39,7 @@ from spaceone.inventory.manager.cloud_functions.function_gen1_manager import (
 from spaceone.inventory.manager.recommender.recommendation_manager import (
     RecommendationManager,
 )
+
+from spaceone.inventory.manager.certificates.certificate_manager_manager import CertificateManagerManager
+
+from spaceone.inventory.manager.certificates.compute_ssl_manager import ComputeSSLCertificateManager

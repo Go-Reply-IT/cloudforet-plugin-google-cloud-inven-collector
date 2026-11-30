@@ -109,7 +109,7 @@ class SnapshotManager(GoogleCloudManager):
             except Exception as e:
                 _LOGGER.error(f"[collect_cloud_service] => {e}", exc_info=True)
                 error_response = self.generate_resource_error_response(
-                    e, "PubSub", "Snapshot", snapshot_id
+                    e, "Pub/Sub", "Snapshot", snapshot_id
                 )
                 error_responses.append(error_response)
 

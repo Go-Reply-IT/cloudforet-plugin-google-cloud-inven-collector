@@ -106,7 +106,7 @@ class SchemaManager(GoogleCloudManager):
             except Exception as e:
                 _LOGGER.error(f"[collect_cloud_service] => {e}", exc_info=True)
                 error_response = self.generate_resource_error_response(
-                    e, "PubSub", "Schema", schema_id
+                    e, "Pub/Sub", "Schema", schema_id
                 )
                 error_responses.append(error_response)
 

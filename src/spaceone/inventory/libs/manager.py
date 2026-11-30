@@ -46,7 +46,7 @@ class GoogleCloudManager(BaseManager):
                     ]
 
             if "custom_asset_url" in options:
-                _tags = cloud_service_type.resource.tags
+                _tags = cloud_service_type.resource.tags or {}
 
                 if "spaceone:icon" in _tags:
                     _icon = _tags["spaceone:icon"]

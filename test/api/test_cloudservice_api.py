@@ -24,7 +24,7 @@ if GOOGLE_APPLICATION_CREDENTIALS_PATH is None:
         export GOOGLE_APPLICATION_CREDENTIALS="<PATH>" 
     """
     )
-    exit
+    raise SystemExit("GOOGLE_APPLICATION_CREDENTIALS must be set")
 
 
 def _get_credentials():
@@ -48,7 +48,6 @@ class TestCollector(TestCase):
 
     def test_collect(self):
         secret_data = _get_credentials()
-        print(secret_data)
         """
         Options can be selected
         options = {"cloud_service_types": ["SQLWorkspace"]}
@@ -60,7 +59,7 @@ class TestCollector(TestCase):
         """
         options = {
             # "cloud_service_types": ["CloudFunctions"],
-            "cloud_service_types": ["CloudStorage"],
+            "cloud_service_types": ["Certificates"],
             # "custom_asset_url": 'http://xxxxx.spaceone.dev/icon/google'
         }
         filter = {}
@@ -69,9 +68,20 @@ class TestCollector(TestCase):
             {"options": options, "secret_data": secret_data, "filter": filter}
         )
 
-        print(resource_stream)
+        emitted_types = set()
+        failures = []
         for res in resource_stream:
             print_json(res)
+            if res.get("state") == "FAILURE":
+                failures.append(res.get("message"))
+            if res.get("resource_type") == "inventory.CloudServiceType":
+                resource = res["resource"]
+                if resource.get("group") == "Certificates":
+                    emitted_types.add(resource["name"])
+        self.assertFalse(failures, failures)
+        self.assertEqual(emitted_types, {
+            "CertificateManagerCertificate", "ComputeSSLCertificate",
+        }, "Both certificate service types must be emitted for the console category")
 
 
 if __name__ == "__main__":

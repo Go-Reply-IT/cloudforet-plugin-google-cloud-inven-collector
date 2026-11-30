@@ -66,7 +66,7 @@ subscription_meta = CloudServiceMeta.set_layouts([subscription_detail_meta])
 
 class PubSubResource(CloudServiceResource):
     tags = DictType(StringType, serialize_when_none=False)
-    cloud_service_group = StringType(default="PubSub")
+    cloud_service_group = StringType(default="Pub/Sub")
 
 
 class SubscriptionResource(PubSubResource):
